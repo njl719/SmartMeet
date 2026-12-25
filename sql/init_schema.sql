@@ -1,0 +1,62 @@
+-- SmartMeet Video Meeting & Whisper Minutes System (MySQL 8.0 Schema)
+
+CREATE DATABASE IF NOT EXISTS smart_meet
+    DEFAULT CHARACTER SET utf8mb4
+    DEFAULT COLLATE utf8mb4_unicode_ci;
+
+USE smart_meet;
+
+CREATE TABLE IF NOT EXISTS users (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    username VARCHAR(64) NOT NULL UNIQUE COMMENT '登录账号',
+    password_hash VARCHAR(128) NOT NULL COMMENT '加盐 SHA-256 密码哈希',
+    member_name VARCHAR(64) NOT NULL COMMENT '会员名称',
+    contact VARCHAR(64) NOT NULL COMMENT '联系方式(手机/邮箱)',
+    user_type VARCHAR(20) NOT NULL DEFAULT 'NORMAL' COMMENT '用户类型: NORMAL / VIP / ADMIN',
+    membership_tier VARCHAR(20) NOT NULL DEFAULT 'NONE' COMMENT '会员等级: NONE / MONTHLY / QUARTERLY / YEARLY',
+    member_start_time DATETIME NULL COMMENT '会员开始时间',
+    member_end_time DATETIME NULL COMMENT '会员结束时间',
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP COMMENT '创建时间',
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS membership_orders (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    order_no VARCHAR(64) NOT NULL UNIQUE COMMENT '模拟支付流水号',
+    user_id BIGINT NOT NULL COMMENT '关联用户ID',
+    plan_code VARCHAR(20) NOT NULL COMMENT '套餐代码: MONTHLY / QUARTERLY / YEARLY',
+    days_added INT NOT NULL COMMENT '充值增加天数',
+    amount DECIMAL(10, 2) NOT NULL COMMENT '套餐金额(模拟)',
+    pay_channel VARCHAR(32) NOT NULL DEFAULT 'SIMULATED' COMMENT '支付方式',
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_orders_user FOREIGN KEY (user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS meetings (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    meeting_code VARCHAR(32) NOT NULL UNIQUE COMMENT '会议编号',
+    host_user_id BIGINT NOT NULL COMMENT '发起人用户ID',
+    title VARCHAR(128) NOT NULL COMMENT '会议主题',
+    video_path VARCHAR(512) NULL COMMENT '录制MP4文件路径',
+    audio_path VARCHAR(512) NULL COMMENT '采集音频WAV文件路径',
+    capture_mode VARCHAR(32) NOT NULL DEFAULT 'SCREEN_SILENT' COMMENT '采集模式',
+    duration_sec INT NOT NULL DEFAULT 0 COMMENT '会议实际时长(秒)',
+    status VARCHAR(20) NOT NULL DEFAULT 'RECORDING' COMMENT '状态: RECORDING / FINISHED / FAILED',
+    started_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    ended_at DATETIME NULL,
+    CONSTRAINT fk_meetings_user FOREIGN KEY (host_user_id) REFERENCES users (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS meeting_minutes (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    meeting_id BIGINT NOT NULL UNIQUE COMMENT '关联会议ID',
+    content LONGTEXT NOT NULL COMMENT 'Whisper 转录会议纪要文本',
+    engine_type VARCHAR(32) NOT NULL DEFAULT 'LOCAL_WHISPER' COMMENT '转录引擎: LOCAL_WHISPER / OPENAI_API',
+    keywords VARCHAR(255) NULL COMMENT '提取关键词',
+    created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT fk_minutes_meeting FOREIGN KEY (meeting_id) REFERENCES meetings (id) ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- 默认演示账号 (密码均为 123456, 对应应用内带盐哈希由程序初始化或按固定演示盐生成)
+-- 程序首次启动若检测到 users 表为空，会自动安全写入演示管理员(admin/123456)与演示用户(demo/123456)。

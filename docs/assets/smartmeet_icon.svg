@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="512" height="512">
+  <defs>
+    <!-- Subtle matte editorial terracotta surface shift (zero neon/gloss) -->
+    <linearGradient id="bgTerracotta" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#D06B49"/>
+      <stop offset="55%" stop-color="#C96442"/>
+      <stop offset="100%" stop-color="#BD5B3A"/>
+    </linearGradient>
+
+    <!-- Exact rounded dialogue + folded top-right corner clip path -->
+    <clipPath id="docBubbleClip">
+      <path d="
+        M 96 60
+        L 156 60
+        L 196 100
+        L 196 158
+        Q 196 196 158 196
+        L 94 196
+        Q 82 196 73 190
+        L 53 202
+        Q 46 206 50 198
+        L 61 176
+        Q 57 167 57 156
+        L 57 98
+        Q 57 60 96 60
+        Z"/>
+    </clipPath>
+
+    <!-- Single true-tangent camera iris blade sweeping outward from r=38 core -->
+    <g id="apertureBlade">
+      <path d="M 124 90 Q 167 89, 205 117" fill="none" stroke="#C96442" stroke-width="5.2" stroke-linecap="butt"/>
+    </g>
+  </defs>
+
+  <!-- Base rounded-square matte terracotta container -->
+  <rect x="8" y="8" width="240" height="240" rx="58" ry="58" fill="url(#bgTerracotta)"/>
+
+  <!-- Subtle concentric alabaster hairline frame (58 - 13 = 45) -->
+  <rect x="21" y="21" width="214" height="214" rx="45" ry="45"
+        fill="none" stroke="#FAF9F5" stroke-opacity="0.46" stroke-width="2.0"/>
+
+  <!-- Warm ivory dialogue-page emblem (optically balanced +1, -1) -->
+  <g transform="translate(1, -1)">
+    <g clip-path="url(#docBubbleClip)">
+      <rect x="40" y="40" width="180" height="180" fill="#FAF9F5"/>
+
+      <!-- 4 mathematically symmetric 90-degree camera aperture shutter blades -->
+      <use href="#apertureBlade" transform="rotate(0 128 128)"/>
+      <use href="#apertureBlade" transform="rotate(90 128 128)"/>
+      <use href="#apertureBlade" transform="rotate(180 128 128)"/>
+      <use href="#apertureBlade" transform="rotate(270 128 128)"/>
+
+      <!-- Central circular terracotta lens aperture core (drawn on top for crisp joints) -->
+      <circle cx="128" cy="128" r="38" fill="url(#bgTerracotta)"/>
+
+      <!-- Delicate inner lens hairline ring -->
+      <circle cx="128" cy="128" r="33.5" fill="none" stroke="#FAF9F5" stroke-opacity="0.18" stroke-width="1.2"/>
+
+      <!-- 3 vertical acoustic soundwave bars (charcoal ink #141413, optical center) -->
+      <rect x="104" y="114.5" width="10.5" height="27" rx="5.25" fill="#141413"/>
+      <rect x="122.75" y="102" width="10.5" height="52" rx="5.25" fill="#141413"/>
+      <rect x="141.5" y="114.5" width="10.5" height="27" rx="5.25" fill="#141413"/>
+    </g>
+
+    <!-- Crisp folded page dog-ear at top-right (refined 40px charcoal ink triangle) -->
+    <path d="M 156 60 L 156 89 Q 156 100 167 100 L 196 100 Z" fill="#141413"/>
+  </g>
+</svg>

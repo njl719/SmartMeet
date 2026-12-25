@@ -1,0 +1,1149 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>智会通 SmartMeet — 品牌图标与设计系统规范</title>
+  <style>
+    :root {
+      --bg-canvas: #FAF9F5;
+      --bg-surface: #F3F1EA;
+      --bg-ink: #141413;
+      --text-primary: #141413;
+      --text-secondary: #5E5D59;
+      --text-muted: #87867F;
+      --accent: #C96442;
+      --accent-hover: #B85737;
+      --border-hairline: 1px solid rgba(20, 20, 19, 0.08);
+      --border-strong: 1px solid rgba(20, 20, 19, 0.16);
+      --radius-outer: 16px;
+      --radius-inner: 8px;
+      --ease-swiss: 220ms cubic-bezier(0.16, 1, 0.3, 1);
+      --font-serif: 'Newsreader', 'Georgia', 'Noto Serif SC', serif;
+      --font-sans: 'Inter', 'PingFang SC', 'Microsoft YaHei UI', sans-serif;
+      --font-mono: 'JetBrains Mono', 'Cascadia Mono', 'Consolas', monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Minimal Header (8pt grid) */
+    .topbar {
+      border-bottom: var(--border-hairline);
+      background-color: rgba(250, 249, 245, 0.92);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    /* Aceternity Tracing-Beam distilled to a crisp 1.5px terracotta scroll hairline */
+    .scroll-progress {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 1.5px;
+      background-color: var(--accent);
+      transform-origin: left center;
+      transform: scaleX(0);
+      pointer-events: none;
+    }
+
+    .topbar-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 16px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand-inline {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand-inline img {
+      width: 28px;
+      height: 28px;
+      display: block;
+    }
+
+    .brand-inline-name {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-inline-en {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: all var(--ease-swiss);
+    }
+
+    .nav-links a:hover {
+      color: var(--text-primary);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 64px 32px 96px;
+    }
+
+    /* Hero Editorial Block */
+    .hero {
+      max-width: 720px;
+      margin-bottom: 64px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+      margin: 0;
+      color: var(--text-primary);
+    }
+
+    h1 {
+      font-size: clamp(36px, 4.6vw, 52px);
+      line-height: 1.14;
+      margin-bottom: 24px;
+    }
+
+    h2 {
+      font-size: 28px;
+      line-height: 1.24;
+      margin-bottom: 8px;
+    }
+
+    h3 {
+      font-size: 20px;
+      line-height: 1.3;
+    }
+
+    /* React Bits inspired GPU-only editorial line-mask reveal */
+    .reveal-line {
+      display: block;
+      overflow: hidden;
+    }
+
+    .reveal-line > span {
+      display: block;
+      transform: translateY(108%);
+      opacity: 0;
+      animation: lineReveal 560ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .reveal-line.delay-1 > span {
+      animation-delay: 85ms;
+    }
+
+    @keyframes lineReveal {
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .lead {
+      font-size: 17px;
+      color: var(--text-secondary);
+      max-width: 640px;
+      margin: 0 0 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: var(--radius-inner);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      border: var(--border-hairline);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      transition: all var(--ease-swiss);
+    }
+
+    .btn:hover {
+      background-color: #E9E6DD;
+      border-color: rgba(20, 20, 19, 0.16);
+    }
+
+    .btn-accent {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: #FAF9F5;
+    }
+
+    .btn-accent:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      stroke-width: 1.5;
+      flex-shrink: 0;
+    }
+
+    /* Bento Grid (zero shadows, concentric radii 16px / 8px pad / 8px inner) */
+    .section {
+      margin-bottom: 96px;
+    }
+
+    .section-head {
+      max-width: 720px;
+      margin-bottom: 32px;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--text-secondary);
+    }
+
+    .bento-hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .card {
+      background-color: var(--bg-surface);
+      border: var(--border-hairline);
+      border-radius: var(--radius-outer);
+      padding: 24px;
+      transition: all var(--ease-swiss);
+    }
+
+    .card-tight {
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-inner {
+      background-color: var(--bg-canvas);
+      border: var(--border-hairline);
+      border-radius: var(--radius-inner);
+      padding: 24px;
+    }
+
+    .card-ink {
+      background-color: var(--bg-ink);
+      color: #FAF9F5;
+      border: 1px solid rgba(250, 249, 245, 0.10);
+      border-radius: var(--radius-outer);
+      padding: 24px;
+    }
+
+    /* Aceternity Spotlight distilled to whisper-soft warm terracotta wash (zero neon glow) */
+    .spotlight-surface {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .spotlight-surface::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 280ms cubic-bezier(0.16, 1, 0.3, 1);
+      background: radial-gradient(
+        340px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(201, 100, 66, 0.075),
+        transparent 62%
+      );
+    }
+
+    .spotlight-surface:hover::before {
+      opacity: 1;
+    }
+
+    .stage-preview {
+      position: relative;
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 360px;
+      border-radius: var(--radius-inner);
+      border: var(--border-hairline);
+      background-color: var(--bg-canvas);
+      background-image: radial-gradient(rgba(20, 20, 19, 0.065) 1px, transparent 1px);
+      background-size: 24px 24px;
+      transition: all var(--ease-swiss);
+      padding: 32px;
+      gap: 24px;
+    }
+
+    .stage-preview.ground-surface {
+      background-color: var(--bg-surface);
+      background-image: radial-gradient(rgba(20, 20, 19, 0.06) 1px, transparent 1px);
+    }
+
+    .stage-preview.ground-ink {
+      background-color: var(--bg-ink);
+      background-image: radial-gradient(rgba(250, 249, 245, 0.07) 1px, transparent 1px);
+      border-color: rgba(250, 249, 245, 0.12);
+    }
+
+    .icon-master {
+      display: block;
+      transition: all var(--ease-swiss);
+    }
+
+    .icon-master .motif {
+      transition: opacity var(--ease-swiss);
+    }
+
+    .stage-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 8px 8px;
+    }
+
+    /* Motion Primitives inspired shared-element sliding segment pill */
+    .seg-group {
+      position: relative;
+      display: inline-flex;
+      gap: 2px;
+      padding: 4px;
+      background-color: var(--bg-canvas);
+      border: var(--border-hairline);
+      border-radius: var(--radius-inner);
+    }
+
+    .seg-indicator {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 0;
+      border-radius: 6px;
+      background-color: var(--bg-surface);
+      border: 1px solid rgba(20, 20, 19, 0.12);
+      transition: transform 280ms cubic-bezier(0.16, 1, 0.3, 1),
+                  width 280ms cubic-bezier(0.16, 1, 0.3, 1);
+      pointer-events: none;
+    }
+
+    .seg-btn {
+      position: relative;
+      z-index: 1;
+      padding: 6px 12px;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      transition: color var(--ease-swiss);
+    }
+
+    .seg-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .seg-btn.active {
+      color: var(--text-primary);
+      font-weight: 500;
+    }
+
+    /* Motif Anatomy List */
+    .motif-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .motif-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 16px;
+      border-radius: var(--radius-inner);
+      border: var(--border-hairline);
+      background-color: var(--bg-canvas);
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      transition: all var(--ease-swiss);
+    }
+
+    .motif-item:hover,
+    .motif-item.active {
+      background-color: #FFFFFF;
+      border-color: rgba(20, 20, 19, 0.18);
+    }
+
+    .motif-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-inner);
+      background-color: var(--bg-surface);
+      border: var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--text-primary);
+    }
+
+    .motif-item.active .motif-icon {
+      border-color: rgba(201, 100, 66, 0.36);
+      color: var(--accent);
+    }
+
+    .motif-title {
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .motif-desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    /* Optical Size Matrix */
+    .size-matrix {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 16px;
+      align-items: end;
+    }
+
+    .size-cell {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+      padding: 24px 8px 16px;
+      border-radius: var(--radius-inner);
+      border: var(--border-hairline);
+      background-color: var(--bg-canvas);
+      transition: all var(--ease-swiss);
+    }
+
+    .size-cell:hover {
+      border-color: rgba(20, 20, 19, 0.16);
+      background-color: #FFFFFF;
+    }
+
+    .size-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Color Token Grid */
+    .token-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .token-card {
+      background-color: var(--bg-surface);
+      border: var(--border-hairline);
+      border-radius: var(--radius-outer);
+      padding: 8px;
+      cursor: pointer;
+      text-align: left;
+      transition: all var(--ease-swiss);
+    }
+
+    .token-card:hover {
+      border-color: rgba(20, 20, 19, 0.18);
+    }
+
+    .swatch {
+      height: 80px;
+      border-radius: var(--radius-inner);
+      border: var(--border-hairline);
+      margin-bottom: 16px;
+    }
+
+    .token-meta {
+      padding: 0 8px 8px;
+    }
+
+    .token-name {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-primary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .token-role {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .copy-note {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Typography & Spacing Showcase */
+    .type-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 24px;
+    }
+
+    .type-row {
+      padding: 16px 0;
+      border-bottom: var(--border-hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 24px;
+    }
+
+    .type-row:last-child {
+      border-bottom: none;
+    }
+
+    .mono-stat {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 13px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .code-snippet {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.7;
+      color: #EAE8DF;
+      margin: 16px 0 0;
+      overflow-x: auto;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .spacing-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .space-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .space-bar {
+      height: 8px;
+      border-radius: 4px;
+      background-color: var(--text-primary);
+      opacity: 0.78;
+    }
+
+    .footer {
+      border-top: var(--border-hairline);
+      padding: 32px 0 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      padding: 12px 16px;
+      background-color: var(--bg-ink);
+      color: #FAF9F5;
+      border-radius: var(--radius-inner);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: all var(--ease-swiss);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+      .reveal-line > span {
+        transform: none;
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .bento-hero,
+      .type-grid {
+        grid-template-columns: 1fr;
+      }
+      .size-matrix {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .token-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container { padding: 48px 16px 64px; }
+      .topbar-inner { padding: 16px; }
+      .token-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand-inline" href="#top">
+        <img src="assets/smartmeet_icon.png" alt="SmartMeet 图标" />
+        <span class="brand-inline-name">智会通 SmartMeet</span>
+        <span class="brand-inline-en">Brand &amp; Design System v2.0</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#icon">图标结构</a>
+        <a href="#sizes">光学尺寸</a>
+        <a href="#tokens">色彩令牌</a>
+        <a href="#typography">排版网格</a>
+      </nav>
+    </div>
+    <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="eyebrow">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="18" height="18" rx="4"></rect>
+          <path d="M9 12h6M12 9v6"></path>
+        </svg>
+        <span>Warm Editorial &amp; Swiss Minimalism</span>
+      </div>
+      <h1>
+        <span class="reveal-line"><span>为桌面端智能会议工作室重新</span></span>
+        <span class="reveal-line delay-1"><span>设计的品牌图标与视觉规范。</span></span>
+      </h1>
+      <p class="lead">告别原本单薄的六边形线框。新图标以温润陶土色圆角矩形承载四个核心语义：对话气泡、文档折角、四叶镜头光圈与居中声波纹，从 256px 桌面图标到 16px 标题栏徽章均保持清晰辨识度。</p>
+      <div class="hero-actions">
+        <a class="btn btn-accent" href="assets/smartmeet_icon.svg" download="smartmeet_icon.svg">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          下载 SVG 矢量母版
+        </a>
+        <a class="btn" href="assets/smartmeet_icon.png" download="smartmeet_icon.png">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <path d="m21 15-5-5L5 21"></path>
+          </svg>
+          下载 256px 透明 PNG
+        </a>
+      </div>
+    </section>
+
+    <section id="icon" class="section">
+      <div class="section-head">
+        <h2>图标几何与四重语义拆解</h2>
+        <p>点击右侧任意语义层，可在画布中单独观察其在 256×256 网格上的构图关系，并切换底色与尺寸。</p>
+      </div>
+
+      <div class="bento-hero">
+        <div class="card card-tight">
+          <div id="stagePreview" class="stage-preview spotlight-surface">
+            <svg id="interactiveIcon" class="icon-master" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="224" height="224" aria-label="智会通 SmartMeet 品牌图标">
+              <defs>
+                <linearGradient id="bgTerracotta" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#D06B49"/>
+                  <stop offset="55%" stop-color="#C96442"/>
+                  <stop offset="100%" stop-color="#BD5B3A"/>
+                </linearGradient>
+                <clipPath id="docBubbleClip">
+                  <path d="M 96 60 L 156 60 L 196 100 L 196 158 Q 196 196 158 196 L 94 196 Q 82 196 73 190 L 53 202 Q 46 206 50 198 L 61 176 Q 57 167 57 156 L 57 98 Q 57 60 96 60 Z"/>
+                </clipPath>
+                <g id="apertureBlade">
+                  <path d="M 124 90 Q 167 89, 205 117" fill="none" stroke="#C96442" stroke-width="5.2" stroke-linecap="butt"/>
+                </g>
+              </defs>
+              <g class="motif" data-motif="shell">
+                <rect x="8" y="8" width="240" height="240" rx="58" ry="58" fill="url(#bgTerracotta)"/>
+                <rect x="21" y="21" width="214" height="214" rx="45" ry="45" fill="none" stroke="#FAF9F5" stroke-opacity="0.46" stroke-width="2.0"/>
+              </g>
+              <g transform="translate(1, -1)">
+                <g clip-path="url(#docBubbleClip)">
+                  <rect class="motif" data-motif="dialogue" x="40" y="40" width="180" height="180" fill="#FAF9F5"/>
+                  <g class="motif" data-motif="aperture">
+                    <use href="#apertureBlade" transform="rotate(0 128 128)"/>
+                    <use href="#apertureBlade" transform="rotate(90 128 128)"/>
+                    <use href="#apertureBlade" transform="rotate(180 128 128)"/>
+                    <use href="#apertureBlade" transform="rotate(270 128 128)"/>
+                    <circle cx="128" cy="128" r="38" fill="url(#bgTerracotta)"/>
+                    <circle cx="128" cy="128" r="33.5" fill="none" stroke="#FAF9F5" stroke-opacity="0.18" stroke-width="1.2"/>
+                  </g>
+                  <g class="motif" data-motif="wave">
+                    <rect x="104" y="114.5" width="10.5" height="27" rx="5.25" fill="#141413"/>
+                    <rect x="122.75" y="102" width="10.5" height="52" rx="5.25" fill="#141413"/>
+                    <rect x="141.5" y="114.5" width="10.5" height="27" rx="5.25" fill="#141413"/>
+                  </g>
+                </g>
+                <path class="motif" data-motif="minutes" d="M 156 60 L 156 89 Q 156 100 167 100 L 196 100 Z" fill="#141413"/>
+              </g>
+            </svg>
+            <span id="stageCaption" class="mono-stat">224px · #FAF9F5 Canvas</span>
+          </div>
+
+          <div class="stage-toolbar">
+            <div class="seg-group" data-sliding-group role="group" aria-label="背景色阶切换">
+              <div class="seg-indicator" aria-hidden="true"></div>
+              <button class="seg-btn active" data-ground="canvas">#FAF9F5</button>
+              <button class="seg-btn" data-ground="surface">#F3F1EA</button>
+              <button class="seg-btn" data-ground="ink">#141413</button>
+            </div>
+            <div class="seg-group" data-sliding-group role="group" aria-label="预览尺寸切换">
+              <div class="seg-indicator" aria-hidden="true"></div>
+              <button class="seg-btn active" data-size="224">224</button>
+              <button class="seg-btn" data-size="128">128</button>
+              <button class="seg-btn" data-size="64">64</button>
+              <button class="seg-btn" data-size="32">32</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>四重功能隐喻</h3>
+          <div class="motif-list">
+            <button class="motif-item active" data-focus="all">
+              <div class="motif-icon">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </div>
+              <div>
+                <div class="motif-title">完整图形与同心圆角</div>
+                <div class="motif-desc">外圆角 58px、内衬边 13px、内框圆角 45px，严格满足同心圆公式，视觉沉稳不喧哗。</div>
+              </div>
+            </button>
+
+            <button class="motif-item" data-focus="aperture">
+              <div class="motif-icon">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M14.31 8l5.74 9.94M9.69 8h11.48M7.38 12l5.74-9.94M9.69 16L3.95 6.06"></path>
+                </svg>
+              </div>
+              <div>
+                <div class="motif-title">四叶切线镜头光圈</div>
+                <div class="motif-desc">四道 90 度旋转对称的负空间弧槽切开象牙白页面，对应桌面共享与实时人像画中画采集。</div>
+              </div>
+            </button>
+
+            <button class="motif-item" data-focus="dialogue">
+              <div class="motif-icon">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+                </svg>
+              </div>
+              <div>
+                <div class="motif-title">左下圆角对话尾标</div>
+                <div class="motif-desc">向右上方微微偏移 1px 进行视觉居中校正，体现多方会议协作与实时交流属性。</div>
+              </div>
+            </button>
+
+            <button class="motif-item" data-focus="wave">
+              <div class="motif-icon">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M6 9v6M12 5v14M18 9v6"></path>
+                </svg>
+              </div>
+              <div>
+                <div class="motif-title">炭黑居中三段声波</div>
+                <div class="motif-desc">呼应麦克风实时声波仪与 Whisper 本地离线语音转写，在小尺寸任务栏下依然锐利可读。</div>
+              </div>
+            </button>
+
+            <button class="motif-item" data-focus="minutes">
+              <div class="motif-icon">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                </svg>
+              </div>
+              <div>
+                <div class="motif-title">右上折角纪要印记</div>
+                <div class="motif-desc">象征会后自动提炼的摘要、待办清单、时间轴与可导出 HTML/Markdown 结构化纪要。</div>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sizes" class="section">
+      <div class="section-head">
+        <h2>全尺寸光学适配矩阵</h2>
+        <p>已导出 7 档规格并打包为 Windows 多尺寸 <code>app/smartmeet.ico</code>（61,780 字节）。在 24px 及以下自动切换为简化无光圈缝隙的光学小字版，避免糊边。</p>
+      </div>
+      <div class="card card-tight">
+        <div class="size-matrix">
+          <div class="size-cell"><img src="assets/smartmeet_icon.png" width="112" height="112" alt="112px" /><span class="size-label">256px</span></div>
+          <div class="size-cell"><img src="assets/smartmeet_icon.png" width="80" height="80" alt="80px" /><span class="size-label">128px</span></div>
+          <div class="size-cell"><img src="assets/smartmeet_icon.png" width="64" height="64" alt="64px" /><span class="size-label">64px</span></div>
+          <div class="size-cell"><img src="assets/smartmeet_icon.png" width="48" height="48" alt="48px" /><span class="size-label">48px</span></div>
+          <div class="size-cell"><img src="assets/smartmeet_icon.png" width="32" height="32" alt="32px" /><span class="size-label">32px</span></div>
+          <div class="size-cell"><img src="assets/smartmeet_icon.png" width="24" height="24" alt="24px" /><span class="size-label">24px</span></div>
+          <div class="size-cell"><img src="assets/smartmeet_icon.png" width="16" height="16" alt="16px" /><span class="size-label">16px</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tokens" class="section">
+      <div class="section-head">
+        <h2>色彩令牌与层级规范</h2>
+        <p>点击任意色卡可复制对应的 CSS Variable 声明。全程零重阴影、零霓虹渐变，仅依靠暖纸色阶与 8% 极细描边建立空间层次。</p>
+      </div>
+      <div class="token-grid">
+        <button class="token-card spotlight-surface" data-copy="--bg-canvas: #FAF9F5;">
+          <div class="swatch" style="background-color: #FAF9F5;"></div>
+          <div class="token-meta">
+            <div class="token-name"><span>--bg-canvas</span><span class="copy-note">#FAF9F5</span></div>
+            <div class="token-role">温润纸感暖白主画布</div>
+          </div>
+        </button>
+        <button class="token-card spotlight-surface" data-copy="--bg-surface: #F3F1EA;">
+          <div class="swatch" style="background-color: #F3F1EA;"></div>
+          <div class="token-meta">
+            <div class="token-name"><span>--bg-surface</span><span class="copy-note">#F3F1EA</span></div>
+            <div class="token-role">卡片与侧边栏色阶分层表面</div>
+          </div>
+        </button>
+        <button class="token-card spotlight-surface" data-copy="--bg-ink: #141413;">
+          <div class="swatch" style="background-color: #141413;"></div>
+          <div class="token-meta">
+            <div class="token-name"><span>--bg-ink</span><span class="copy-note">#141413</span></div>
+            <div class="token-role">深色反转区、代码与主标题墨色</div>
+          </div>
+        </button>
+        <button class="token-card spotlight-surface" data-copy="--text-secondary: #5E5D59;">
+          <div class="swatch" style="background-color: #5E5D59;"></div>
+          <div class="token-meta">
+            <div class="token-name"><span>--text-secondary</span><span class="copy-note">#5E5D59</span></div>
+            <div class="token-role">说明正文与次级控件文案</div>
+          </div>
+        </button>
+        <button class="token-card spotlight-surface" data-copy="--text-muted: #87867F;">
+          <div class="swatch" style="background-color: #87867F;"></div>
+          <div class="token-meta">
+            <div class="token-name"><span>--text-muted</span><span class="copy-note">#87867F</span></div>
+            <div class="token-role">弱化元数据、时间戳与表头</div>
+          </div>
+        </button>
+        <button class="token-card spotlight-surface" data-copy="--accent: #C96442;">
+          <div class="swatch" style="background-color: #C96442;"></div>
+          <div class="token-meta">
+            <div class="token-name"><span>--accent</span><span class="copy-note">#C96442</span></div>
+            <div class="token-role">唯一陶土强调色（单视口最多一处主 CTA）</div>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <section id="typography" class="section">
+      <div class="section-head">
+        <h2>排版阶梯与 8pt 空间网格</h2>
+        <p>衬线体承担叙事张力，无衬线体承担高频阅读，等宽数字确保表格、倒计时与金额严格列对齐。</p>
+      </div>
+      <div class="type-grid">
+        <div class="card">
+          <div class="type-row">
+            <span style="font-family: var(--font-serif); font-size: 32px; letter-spacing: -0.025em;">智会通 SmartMeet</span>
+            <span class="mono-stat">Serif 32px / -0.025em</span>
+          </div>
+          <div class="type-row">
+            <span style="font-family: var(--font-sans); font-size: 15px; color: var(--text-secondary);">会议纪要由本地 faster-whisper 离线转写，并自动生成待办清单与决议时间轴。</span>
+            <span class="mono-stat">Sans 15px / 1.6</span>
+          </div>
+          <div class="type-row">
+            <span style="font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 16px;">02:00:00  /  MT20261218101500  /  ¥336.00</span>
+            <span class="mono-stat">Mono tabular-nums</span>
+          </div>
+          <div class="spacing-list">
+            <div class="space-row"><span class="mono-stat" style="width: 44px;">8px</span><div class="space-bar" style="width: 8px;"></div></div>
+            <div class="space-row"><span class="mono-stat" style="width: 44px;">16px</span><div class="space-bar" style="width: 16px;"></div></div>
+            <div class="space-row"><span class="mono-stat" style="width: 44px;">24px</span><div class="space-bar" style="width: 24px;"></div></div>
+            <div class="space-row"><span class="mono-stat" style="width: 44px;">32px</span><div class="space-bar" style="width: 32px;"></div></div>
+            <div class="space-row"><span class="mono-stat" style="width: 44px;">48px</span><div class="space-bar" style="width: 48px;"></div></div>
+            <div class="space-row"><span class="mono-stat" style="width: 44px;">64px</span><div class="space-bar" style="width: 64px;"></div></div>
+            <div class="space-row"><span class="mono-stat" style="width: 44px;">96px</span><div class="space-bar" style="width: 96px;"></div></div>
+          </div>
+        </div>
+
+        <div class="card-ink">
+          <div class="eyebrow" style="color: #87867F; margin-bottom: 8px;">Design Token Contract</div>
+          <h3 style="color: #FAF9F5;">核心 CSS 变量</h3>
+          <pre class="code-snippet">:root {
+  --bg-canvas: #FAF9F5;
+  --bg-surface: #F3F1EA;
+  --bg-ink: #141413;
+  --text-primary: #141413;
+  --text-secondary: #5E5D59;
+  --text-muted: #87867F;
+  --accent: #C96442;
+  --border-hairline:
+    1px solid rgba(20, 20, 19, 0.08);
+}
+
+/* Concentric radii */
+.card { border-radius: 16px; padding: 8px; }
+.card-inner { border-radius: 8px; }
+
+/* Physical easing */
+.interactive {
+  transition: all 220ms
+    cubic-bezier(0.16, 1, 0.3, 1);
+}</pre>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>智会通 SmartMeet · Desktop Video Meeting &amp; AI Minutes Studio</span>
+      <span class="mono-stat">SVG Master · 256×256 ViewBox · Multi-Size ICO</span>
+    </footer>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite">已复制到剪贴板</div>
+
+  <script>
+    (function () {
+      const stage = document.getElementById('stagePreview');
+      const icon = document.getElementById('interactiveIcon');
+      const caption = document.getElementById('stageCaption');
+      const toast = document.getElementById('toast');
+      const scrollProgress = document.getElementById('scrollProgress');
+      let currentSize = 224;
+      let currentGroundLabel = '#FAF9F5 Canvas';
+      let toastTimer = null;
+
+      // Scroll-linked crisp 1.5px terracotta hairline (GPU scaleX only)
+      let scrollRaf = 0;
+      function updateScrollProgress() {
+        scrollRaf = 0;
+        const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const ratio = Math.max(0, Math.min(1, window.scrollY / max));
+        scrollProgress.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+      }
+      window.addEventListener('scroll', () => {
+        if (!scrollRaf) scrollRaf = requestAnimationFrame(updateScrollProgress);
+      }, { passive: true });
+      updateScrollProgress();
+
+      // Shared-element sliding pill indicator (Motion Primitives pattern)
+      function syncIndicator(group) {
+        const ind = group.querySelector('.seg-indicator');
+        const active = group.querySelector('.seg-btn.active');
+        if (!ind || !active) return;
+        ind.style.width = active.offsetWidth + 'px';
+        ind.style.transform = 'translateX(' + active.offsetLeft + 'px)';
+      }
+      const slidingGroups = Array.from(document.querySelectorAll('[data-sliding-group]'));
+      slidingGroups.forEach(syncIndicator);
+      window.addEventListener('resize', () => slidingGroups.forEach(syncIndicator));
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => slidingGroups.forEach(syncIndicator));
+      }
+
+      // Whisper-soft warm terracotta spotlight (Aceternity pattern, RAF-throttled)
+      document.querySelectorAll('.spotlight-surface').forEach((el) => {
+        let raf = 0;
+        el.addEventListener('pointermove', (ev) => {
+          const rect = el.getBoundingClientRect();
+          const x = ev.clientX - rect.left;
+          const y = ev.clientY - rect.top;
+          if (!raf) {
+            raf = requestAnimationFrame(() => {
+              raf = 0;
+              el.style.setProperty('--mx', x.toFixed(1) + 'px');
+              el.style.setProperty('--my', y.toFixed(1) + 'px');
+            });
+          }
+        }, { passive: true });
+      });
+
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 1800);
+      }
+
+      document.querySelectorAll('[data-ground]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-ground]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          syncIndicator(btn.closest('[data-sliding-group]'));
+          stage.classList.remove('ground-surface', 'ground-ink');
+          const g = btn.dataset.ground;
+          if (g === 'surface') {
+            stage.classList.add('ground-surface');
+            currentGroundLabel = '#F3F1EA Surface';
+          } else if (g === 'ink') {
+            stage.classList.add('ground-ink');
+            currentGroundLabel = '#141413 Ink';
+          } else {
+            currentGroundLabel = '#FAF9F5 Canvas';
+          }
+          caption.style.color = g === 'ink' ? '#87867F' : '';
+          caption.textContent = currentSize + 'px · ' + currentGroundLabel;
+        });
+      });
+
+      document.querySelectorAll('[data-size]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-size]').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          syncIndicator(btn.closest('[data-sliding-group]'));
+          currentSize = Number(btn.dataset.size);
+          icon.setAttribute('width', String(currentSize));
+          icon.setAttribute('height', String(currentSize));
+          caption.textContent = currentSize + 'px · ' + currentGroundLabel;
+        });
+      });
+
+      document.querySelectorAll('.motif-item').forEach((item) => {
+        item.addEventListener('click', () => {
+          document.querySelectorAll('.motif-item').forEach((m) => m.classList.remove('active'));
+          item.classList.add('active');
+          const focus = item.dataset.focus;
+          icon.querySelectorAll('.motif').forEach((layer) => {
+            if (focus === 'all' || layer.dataset.motif === 'shell') {
+              layer.style.opacity = '1';
+            } else {
+              layer.style.opacity = layer.dataset.motif === focus ? '1' : '0.24';
+            }
+          });
+        });
+      });
+
+      document.querySelectorAll('.token-card').forEach((card) => {
+        card.addEventListener('click', async () => {
+          const text = card.dataset.copy;
+          try {
+            await navigator.clipboard.writeText(text);
+          } catch (_) {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+          showToast('已复制 ' + text);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

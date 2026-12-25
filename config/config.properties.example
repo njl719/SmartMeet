@@ -1,0 +1,36 @@
+# SmartMeet Configuration Template
+# Copy to config/config.properties and adjust for your local environment.
+
+# MySQL 8.0 Database
+db.url=jdbc:mysql://localhost:3306/smart_meet?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+db.username=root
+db.password=your_password_here
+db.pool.maxSize=10
+
+# Membership Policy
+# Default yearly membership duration (120 or 365 days).
+membership.yearlyDays=120
+membership.normalMeetingLimitMinutes=15
+membership.vipMeetingLimitMinutes=120
+
+# FFmpeg Hardware Capture
+# Leave as "ffmpeg" if on PATH, or specify full path like D:/tools/ffmpeg/bin/ffmpeg.exe
+ffmpeg.path=ffmpeg
+capture.outputDir=recordings
+capture.fps=15
+
+# Whisper Transcription Strategy
+# Mode: LOCAL_WHISPER or OPENAI_API
+whisper.mode=LOCAL_WHISPER
+whisper.pythonPath=python
+whisper.localScript=scripts/whisper_transcribe.py
+whisper.localModel=small
+whisper.language=zh
+
+# Optional OpenAI / Compatible API Channel
+whisper.apiUrl=https://api.openai.com/v1/audio/transcriptions
+whisper.apiKey=
+whisper.apiModel=whisper-1
+
+# Minutes Export Directory
+export.outputDir=exports

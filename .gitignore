@@ -1,0 +1,23 @@
+# Maven / IDE
+target/
+.idea/
+*.iml
+out/
+.vscode/
+
+# Local runtime config, media outputs & logs
+config/config.properties
+recordings/
+exports/
+logs/
+*.log
+/app/
+
+# Python cache
+__pycache__/
+*.pyc
+.venv/
+
+# OS
+Thumbs.db
+.DS_Store
